@@ -3,6 +3,7 @@ package csvlib.model;
 import csvlib.CsvException;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -164,6 +165,106 @@ public final class CsvTable {
      */
     public boolean containsColumn(String name) {
         return indexOfColumn(name).isPresent();
+    }
+
+    /**
+     * Agrega una fila al final.
+     *
+     * @param values valores de la fila; la cantidad debe coincidir con las columnas
+     * @throws CsvException si la cantidad no coincide o la fila es {@code null}
+     */
+    public void addRow(List<String> values) {
+        if (values == null) {
+            throw new CsvException("La fila a agregar no puede ser null");
+        }
+        if (values.size() != columnCount()) {
+            throw new CsvException(
+                    "La fila debe tener " + columnCount() + " celdas, pero recibió "
+                            + values.size());
+        }
+        rows.add(normalizeRow(values, columnCount()));
+    }
+
+    /**
+     * Agrega una fila al final.
+     *
+     * @param values valores de la fila
+     * @throws CsvException si la cantidad no coincide con las columnas
+     */
+    public void addRow(String... values) {
+        Objects.requireNonNull(values, "values");
+        addRow(Arrays.asList(values));
+    }
+
+    /**
+     * Quita una fila.
+     *
+     * @param rowIndex índice base cero
+     * @return copia de la fila eliminada
+     * @throws IndexOutOfBoundsException si el índice no existe
+     */
+    public List<String> removeRow(int rowIndex) {
+        return List.copyOf(rows.remove(rowIndex));
+    }
+
+    /**
+     * Agrega una columna al final, con un valor por cada fila existente.
+     *
+     * @param name   nombre de la nueva columna
+     * @param values un valor por fila, en orden
+     * @throws CsvException si el nombre es vacío, ya existe o la cantidad de
+     *                      valores no coincide con la cantidad de filas
+     */
+    public void addColumn(String name, List<String> values) {
+        if (name == null || name.isBlank()) {
+            throw new CsvException("El nombre de la columna no puede estar vacío");
+        }
+        if (containsColumn(name)) {
+            throw new CsvException("Ya existe una columna llamada '" + name + "'");
+        }
+        if (values == null) {
+            throw new CsvException("Los valores de la columna no pueden ser null");
+        }
+        if (values.size() != rowCount()) {
+            throw new CsvException(
+                    "La columna debe tener " + rowCount() + " valores, pero recibió "
+                            + values.size());
+        }
+        headers.add(name);
+        for (int i = 0; i < rows.size(); i++) {
+            String value = values.get(i);
+            rows.get(i).add(value == null ? "" : value);
+        }
+    }
+
+    /**
+     * Quita una columna por índice.
+     *
+     * @param columnIndex índice base cero
+     * @return nombre de la columna eliminada
+     * @throws IndexOutOfBoundsException si el índice no existe
+     */
+    public String removeColumn(int columnIndex) {
+        String removed = headers.remove(columnIndex);
+        for (List<String> row : rows) {
+            row.remove(columnIndex);
+        }
+        return removed;
+    }
+
+    /**
+     * Quita la primera columna con el nombre indicado.
+     *
+     * @param name nombre exacto de la columna
+     * @return nombre de la columna eliminada
+     * @throws CsvException si la columna no existe
+     */
+    public String removeColumn(String name) {
+        OptionalInt index = indexOfColumn(name);
+        if (index.isEmpty()) {
+            throw new CsvException("No existe la columna '" + name + "'");
+        }
+        return removeColumn(index.getAsInt());
     }
 
     /**
