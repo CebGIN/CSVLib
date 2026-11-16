@@ -1,0 +1,17 @@
+# Artefactos de compilación
+build/
+out/
+*.class
+*.jar
+
+# Entornos de desarrollo
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
