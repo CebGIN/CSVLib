@@ -60,6 +60,9 @@ public final class DefaultCsvReader implements CsvReader {
         }
 
         List<List<String>> records = parser.parse(content.toString());
+        if (records == null) {
+            throw new CsvException("El parser '" + parser.id() + "' devolvió null");
+        }
         if (records.isEmpty()) {
             return new CsvTable(List.of(), List.of());
         }
