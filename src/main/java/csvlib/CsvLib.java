@@ -1,13 +1,16 @@
 package csvlib;
 
 import csvlib.format.AlignedTableFormatter;
+import csvlib.io.CsvReader;
 import csvlib.io.DefaultCsvReader;
 import csvlib.io.ReaderFactory;
+import csvlib.model.CsvTable;
 import csvlib.parse.DelimitedCsvParser;
 import csvlib.spi.CsvParser;
 import csvlib.spi.TableFormatter;
 import csvlib.spi.TableTransformer;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -111,6 +114,101 @@ public final class CsvLib {
     }
 
     /**
+     * Lee un archivo con el parser por defecto y aplica los transformadores.
+     *
+     * @param path ruta del CSV
+     * @return tabla transformada
+     */
+    public CsvTable load(Path path) {
+        return load(path, defaultParserId);
+    }
+
+    /**
+     * Lee un archivo con el parser indicado y aplica los transformadores.
+     *
+     * @param path     ruta del CSV
+     * @param parserId identificador de un parser registrado
+     * @return tabla transformada
+     */
+    public CsvTable load(Path path, String parserId) {
+        if (path == null) {
+            throw new CsvException("La ruta del archivo no puede ser null");
+        }
+        CsvParser parser = parser(parserId);
+        CsvReader reader = readerFactory.create(parser);
+        CsvTable table = reader.read(path);
+
+        for (TableTransformer transformer : transformers) {
+            CsvTable input = table.copy();
+            try {
+                table = transformer.transform(input);
+            } catch (RuntimeException exception) {
+                throw new CsvException(
+                        "Falló el transformador '" + transformer.id() + "'", exception);
+            }
+            if (table == null) {
+                throw new CsvException(
+                        "El transformador '" + transformer.id() + "' devolvió null");
+            }
+        }
+        return table;
+    }
+
+    /**
+     * Presenta una tabla con el formateador por defecto.
+     *
+     * @param table tabla a presentar
+     * @return texto sin salto de línea final
+     */
+    public String render(CsvTable table) {
+        return render(table, defaultFormatterId);
+    }
+
+    /**
+     * Presenta una tabla con el formateador indicado.
+     *
+     * @param table       tabla a presentar
+     * @param formatterId identificador de un formateador registrado
+     * @return texto sin salto de línea final
+     */
+    public String render(CsvTable table, String formatterId) {
+        if (table == null) {
+            throw new CsvException("La tabla no puede ser null");
+        }
+        TableFormatter formatter = formatter(formatterId);
+        String text;
+        try {
+            text = formatter.format(table);
+        } catch (RuntimeException exception) {
+            throw new CsvException(
+                    "Falló el formateador '" + formatter.id() + "'", exception);
+        }
+        if (text == null) {
+            throw new CsvException("El formateador '" + formatter.id() + "' devolvió null");
+        }
+        return text;
+    }
+
+    /**
+     * Imprime una tabla en {@code System.out} con el formateador por defecto.
+     *
+     * @param table tabla a imprimir
+     */
+    public void print(CsvTable table) {
+        print(table, defaultFormatterId);
+    }
+
+    /**
+     * Imprime una tabla en {@code System.out} con el formateador indicado.
+     *
+     * @param table       tabla a imprimir
+     * @param formatterId identificador de un formateador registrado
+     */
+    public void print(CsvTable table, String formatterId) {
+        System.out.println(render(table, formatterId));
+    }
+
+    /**
      * @return identificadores de parsers registrados, en orden de registro
      */
     public Set<String> parserIds() {
@@ -143,6 +241,25 @@ public final class CsvLib {
      */
     public String defaultFormatterId() {
         return defaultFormatterId;
+    }
+
+    private CsvParser parser(String parserId) {
+        CsvParser parser = parsers.get(parserId);
+        if (parser == null) {
+            throw new CsvException(
+                    "Parser no registrado: '" + parserId + "'. Disponibles: " + parserIds());
+        }
+        return parser;
+    }
+
+    private TableFormatter formatter(String formatterId) {
+        TableFormatter formatter = formatters.get(formatterId);
+        if (formatter == null) {
+            throw new CsvException(
+                    "Formateador no registrado: '" + formatterId + "'. Disponibles: "
+                            + formatterIds());
+        }
+        return formatter;
     }
 
     /**
