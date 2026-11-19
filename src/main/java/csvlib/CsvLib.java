@@ -1,5 +1,6 @@
 package csvlib;
 
+import csvlib.extension.ServiceLoaderExtensionProvider;
 import csvlib.format.AlignedTableFormatter;
 import csvlib.io.CsvReader;
 import csvlib.io.CsvWriter;
@@ -9,6 +10,7 @@ import csvlib.io.ReaderFactory;
 import csvlib.model.CsvTable;
 import csvlib.parse.DelimitedCsvParser;
 import csvlib.spi.CsvParser;
+import csvlib.spi.ExtensionProvider;
 import csvlib.spi.TableFormatter;
 import csvlib.spi.TableTransformer;
 
@@ -100,6 +102,31 @@ public final class CsvLib {
      */
     public static CsvLib bare() {
         return baseBuilder()
+                .build();
+    }
+
+    /**
+     * Configuración estándar: base más las extensiones descubiertas con
+     * {@link java.util.ServiceLoader}.
+     *
+     * @return instancia con extensiones del classpath
+     */
+    public static CsvLib standard() {
+        return standard(new ServiceLoaderExtensionProvider());
+    }
+
+    /**
+     * Configuración estándar con un proveedor de extensiones explícito.
+     *
+     * @param provider fuente de extensiones
+     * @return instancia con las extensiones indicadas
+     */
+    public static CsvLib standard(ExtensionProvider provider) {
+        Objects.requireNonNull(provider, "provider");
+        return baseBuilder()
+                .addParsers(provider.parsers())
+                .addTransformers(provider.transformers())
+                .addFormatters(provider.formatters())
                 .build();
     }
 
