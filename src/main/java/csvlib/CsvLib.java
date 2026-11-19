@@ -2,7 +2,9 @@ package csvlib;
 
 import csvlib.format.AlignedTableFormatter;
 import csvlib.io.CsvReader;
+import csvlib.io.CsvWriter;
 import csvlib.io.DefaultCsvReader;
+import csvlib.io.DefaultCsvWriter;
 import csvlib.io.ReaderFactory;
 import csvlib.model.CsvTable;
 import csvlib.parse.DelimitedCsvParser;
@@ -10,6 +12,7 @@ import csvlib.spi.CsvParser;
 import csvlib.spi.TableFormatter;
 import csvlib.spi.TableTransformer;
 
+import java.io.Writer;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -52,6 +55,7 @@ public final class CsvLib {
     private final String defaultParserId;
     private final String defaultFormatterId;
     private final ReaderFactory readerFactory;
+    private final CsvWriter writer;
 
     private CsvLib(Builder builder) {
         this.parsers = Collections.unmodifiableMap(new LinkedHashMap<>(builder.parsers));
@@ -59,6 +63,7 @@ public final class CsvLib {
         this.defaultParserId = builder.defaultParserId;
         this.defaultFormatterId = builder.defaultFormatterId;
         this.readerFactory = builder.readerFactory;
+        this.writer = builder.writer;
 
         if (this.parsers.isEmpty()) {
             throw new CsvException("Debe registrarse al menos un CsvParser");
@@ -75,6 +80,9 @@ public final class CsvLib {
         }
         if (readerFactory == null) {
             throw new CsvException("La fábrica de lectores no puede ser null");
+        }
+        if (writer == null) {
+            throw new CsvException("El escritor CSV no puede ser null");
         }
 
         List<TableTransformer> sorted = new ArrayList<>(builder.transformers);
@@ -209,6 +217,51 @@ public final class CsvLib {
     }
 
     /**
+     * Escribe una tabla en un archivo CSV UTF-8 con el escritor configurado.
+     *
+     * @param table tabla a escribir
+     * @param path  archivo de destino; se crean los directorios intermedios si
+     *              no existen
+     */
+    public void write(CsvTable table, Path path) {
+        requireTable(table);
+        if (path == null) {
+            throw new CsvException("La ruta del archivo no puede ser null");
+        }
+        writer.write(table, path);
+    }
+
+    /**
+     * Escribe una tabla en un {@link Writer} ya abierto. El llamador conserva
+     * la responsabilidad de cerrarlo.
+     *
+     * @param table  tabla a escribir
+     * @param target destino de caracteres
+     */
+    public void write(CsvTable table, Writer target) {
+        requireTable(table);
+        if (target == null) {
+            throw new CsvException("El Writer de destino no puede ser null");
+        }
+        writer.write(table, target);
+    }
+
+    /**
+     * Serializa una tabla a texto CSV con el escritor configurado.
+     *
+     * @param table tabla a serializar
+     * @return texto CSV sin salto de línea final
+     */
+    public String toCsv(CsvTable table) {
+        requireTable(table);
+        String csv = writer.toCsv(table);
+        if (csv == null) {
+            throw new CsvException("El escritor CSV devolvió null");
+        }
+        return csv;
+    }
+
+    /**
      * @return identificadores de parsers registrados, en orden de registro
      */
     public Set<String> parserIds() {
@@ -241,6 +294,12 @@ public final class CsvLib {
      */
     public String defaultFormatterId() {
         return defaultFormatterId;
+    }
+
+    private static void requireTable(CsvTable table) {
+        if (table == null) {
+            throw new CsvException("La tabla no puede ser null");
+        }
     }
 
     private CsvParser parser(String parserId) {
@@ -278,6 +337,7 @@ public final class CsvLib {
         private String defaultParserId;
         private String defaultFormatterId;
         private ReaderFactory readerFactory = DefaultCsvReader::new;
+        private CsvWriter writer = new DefaultCsvWriter();
 
         private Builder() {
         }
@@ -403,6 +463,18 @@ public final class CsvLib {
          */
         public Builder readerFactory(ReaderFactory readerFactory) {
             this.readerFactory = Objects.requireNonNull(readerFactory, "readerFactory");
+            return this;
+        }
+
+        /**
+         * Sustituye el escritor CSV. El valor por defecto escribe con coma y
+         * UTF-8.
+         *
+         * @param writer escritor a usar
+         * @return este builder
+         */
+        public Builder writer(CsvWriter writer) {
+            this.writer = Objects.requireNonNull(writer, "writer");
             return this;
         }
 
