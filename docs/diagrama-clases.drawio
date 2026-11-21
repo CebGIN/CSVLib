@@ -1,0 +1,354 @@
+<mxfile host="Electron" agent="csvlib">
+  <diagram name="Diagrama de clases CSVLib" id="csvlib-classes">
+    <mxGraphModel dx="1229" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="label-spi" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=2;fontColor=#3d5a80;" value="Contratos de extensión - csvlib.spi" vertex="1">
+          <mxGeometry height="24" width="220" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="label-impl" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=2;fontColor=#3d5a80;" value="Implementaciones base - csvlib.*" vertex="1">
+          <mxGeometry height="24" width="210" x="40" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="label-facade" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=2;fontColor=#3d5a80;" value="Fachada, modelo y errores" vertex="1">
+          <mxGeometry height="24" width="420" x="40" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="ExtensionProvider" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;ExtensionProvider" vertex="1">
+          <mxGeometry height="116" width="240" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ExtensionProvider_l" parent="ExtensionProvider" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ExtensionProvider_m" parent="ExtensionProvider" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ parsers(): List&amp;lt;CsvParser&amp;gt;&lt;br&gt;+ transformers(): List&amp;lt;TableTransformer&amp;gt;&lt;br&gt;+ formatters(): List&amp;lt;TableFormatter&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="240" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvParser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;CsvParser" vertex="1">
+          <mxGeometry height="96" width="250" x="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvParser_l" parent="CsvParser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvParser_m" parent="CsvParser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String&lt;br&gt;+ parse(content: String): List&amp;lt;List&amp;lt;String&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="40" width="250" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="TableTransformer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;TableTransformer" vertex="1">
+          <mxGeometry height="116" width="250" x="610" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="TableTransformer_l" parent="TableTransformer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="TableTransformer_m" parent="TableTransformer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String&lt;br&gt;+ order(): int&lt;br&gt;+ transform(table: CsvTable): CsvTable" vertex="1">
+          <mxGeometry height="60" width="250" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="TableFormatter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;TableFormatter" vertex="1">
+          <mxGeometry height="96" width="250" x="900" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="TableFormatter_l" parent="TableFormatter" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="TableFormatter_m" parent="TableFormatter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String&lt;br&gt;+ format(table: CsvTable): String" vertex="1">
+          <mxGeometry height="40" width="250" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvReader" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;CsvReader" vertex="1">
+          <mxGeometry height="96" width="250" x="1190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvReader_l" parent="CsvReader" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvReader_m" parent="CsvReader" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ read(path: Path): CsvTable&lt;br&gt;+ read(reader: Reader): CsvTable" vertex="1">
+          <mxGeometry height="40" width="250" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ServiceLoaderExtensionProvider" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="ServiceLoaderExtensionProvider" vertex="1">
+          <mxGeometry height="160" width="270" x="40" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="ServiceLoaderExtensionProvider_f" parent="ServiceLoaderExtensionProvider" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- parsers: List&amp;lt;CsvParser&amp;gt;&lt;br&gt;- transformers: List&amp;lt;TableTransformer&amp;gt;&lt;br&gt;- formatters: List&amp;lt;TableFormatter&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ServiceLoaderExtensionProvider_l" parent="ServiceLoaderExtensionProvider" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="ServiceLoaderExtensionProvider_m" parent="ServiceLoaderExtensionProvider" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ parsers(): List&amp;lt;CsvParser&amp;gt;&lt;br&gt;+ transformers(): List&amp;lt;TableTransformer&amp;gt;&lt;br&gt;+ formatters(): List&amp;lt;TableFormatter&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="270" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="DelimitedCsvParser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="DelimitedCsvParser" vertex="1">
+          <mxGeometry height="120" width="250" x="330" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="DelimitedCsvParser_f" parent="DelimitedCsvParser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id: String&lt;br&gt;- delimiter: char" vertex="1">
+          <mxGeometry height="40" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DelimitedCsvParser_l" parent="DelimitedCsvParser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="DelimitedCsvParser_m" parent="DelimitedCsvParser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ parse(content: String): List&amp;lt;List&amp;lt;String&amp;gt;&amp;gt;&lt;br&gt;+ delimiter(): char" vertex="1">
+          <mxGeometry height="40" width="250" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="AgeCategoryTransformer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="AgeCategoryTransformer" vertex="1">
+          <mxGeometry height="94" width="250" x="610" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="AgeCategoryTransformer_l" parent="AgeCategoryTransformer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AgeCategoryTransformer_m" parent="AgeCategoryTransformer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String = age-category&lt;br&gt;+ order(): int = 20&lt;br&gt;+ transform(table: CsvTable): CsvTable" vertex="1">
+          <mxGeometry height="60" width="250" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="AlignedTableFormatter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="AlignedTableFormatter" vertex="1">
+          <mxGeometry height="74" width="250" x="900" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="AlignedTableFormatter_l" parent="AlignedTableFormatter" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="AlignedTableFormatter_m" parent="AlignedTableFormatter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String = aligned&lt;br&gt;+ format(table: CsvTable): String" vertex="1">
+          <mxGeometry height="40" width="250" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvReader" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="DefaultCsvReader" vertex="1">
+          <mxGeometry height="94" width="240" x="1195" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvReader_f" parent="DefaultCsvReader" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- parser: CsvParser" vertex="1">
+          <mxGeometry height="20" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvReader_l" parent="DefaultCsvReader" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvReader_m" parent="DefaultCsvReader" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ read(path: Path): CsvTable&lt;br&gt;+ read(reader: Reader): CsvTable" vertex="1">
+          <mxGeometry height="40" width="240" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SemicolonCsvParser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="SemicolonCsvParser" vertex="1">
+          <mxGeometry height="54" width="220" x="346" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="SemicolonCsvParser_l" parent="SemicolonCsvParser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="SemicolonCsvParser_m" parent="SemicolonCsvParser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ SemicolonCsvParser()" vertex="1">
+          <mxGeometry height="20" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxTableFormatter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="BoxTableFormatter" vertex="1">
+          <mxGeometry height="80" width="220" x="930" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxTableFormatter_l" parent="BoxTableFormatter" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxTableFormatter_m" parent="BoxTableFormatter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id(): String = box&lt;br&gt;+ format(table: CsvTable): String" vertex="1">
+          <mxGeometry height="40" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLib" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#343a40;" value="CsvLib" vertex="1">
+          <mxGeometry height="200" width="270" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLib_f" parent="CsvLib" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- parsers: Map&amp;lt;String, CsvParser&amp;gt;&lt;br&gt;- transformers: List&amp;lt;TableTransformer&amp;gt;&lt;br&gt;- formatters: Map&amp;lt;String, TableFormatter&amp;gt;&lt;br&gt;- readerFactory: ReaderFactory" vertex="1">
+          <mxGeometry height="80" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLib_l" parent="CsvLib" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLib_m" parent="CsvLib" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ load(path: Path): CsvTable&lt;br&gt;+ load(path: Path, parserId: String): CsvTable&lt;br&gt;+ render(table: CsvTable): String&lt;br&gt;+ print(table: CsvTable, formatterId: String): void" vertex="1">
+          <mxGeometry height="80" width="270" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLibBuilder" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#343a40;" value="CsvLib.Builder" vertex="1">
+          <mxGeometry height="180" width="270" x="40" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLibBuilder_f" parent="CsvLibBuilder" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- parsers: Map&amp;lt;String, CsvParser&amp;gt;&lt;br&gt;- transformers: List&amp;lt;TableTransformer&amp;gt;&lt;br&gt;- formatters: Map&amp;lt;String, TableFormatter&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLibBuilder_l" parent="CsvLibBuilder" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvLibBuilder_m" parent="CsvLibBuilder" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ addParser(p: CsvParser): Builder&lt;br&gt;+ addTransformer(t: TableTransformer): Builder&lt;br&gt;+ addFormatter(f: TableFormatter): Builder&lt;br&gt;+ build(): CsvLib" vertex="1">
+          <mxGeometry height="80" width="270" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ReaderFactory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;ReaderFactory" vertex="1">
+          <mxGeometry height="72" width="240" x="615" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="ReaderFactory_l" parent="ReaderFactory" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ReaderFactory_m" parent="ReaderFactory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ create(parser: CsvParser): CsvReader" vertex="1">
+          <mxGeometry height="20" width="240" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvTable" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#343a40;" value="CsvTable" vertex="1">
+          <mxGeometry height="240" width="280" x="360" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvTable_f" parent="CsvTable" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- headers: List&amp;lt;String&amp;gt;&lt;br&gt;- rows: List&amp;lt;List&amp;lt;String&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="40" width="280" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvTable_l" parent="CsvTable" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvTable_m" parent="CsvTable" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ rowCount(): int&lt;br&gt;+ columnCount(): int&lt;br&gt;+ addRow(values: List&amp;lt;String&amp;gt;): void&lt;br&gt;+ removeRow(index: int): List&amp;lt;String&amp;gt;&lt;br&gt;+ addColumn(name: String, values: List&amp;lt;String&amp;gt;): void&lt;br&gt;+ removeColumn(name: String): String&lt;br&gt;+ getCell(row: int, column: int): String&lt;br&gt;+ copy(): CsvTable" vertex="1">
+          <mxGeometry height="160" width="280" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvException" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="CsvException" vertex="1">
+          <mxGeometry height="60" width="220" x="730" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvException_l" parent="CsvException" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvException_m" parent="CsvException" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ CsvException(message: String)" vertex="1">
+          <mxGeometry height="20" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvFormatException" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="CsvFormatException" vertex="1">
+          <mxGeometry height="60" width="220" x="730" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvFormatException_l" parent="CsvFormatException" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvFormatException_m" parent="CsvFormatException" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ CsvFormatException(msg: String)" vertex="1">
+          <mxGeometry height="20" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Demo" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Demo" vertex="1">
+          <mxGeometry height="54" width="240" x="887" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="Demo_l" parent="Demo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Demo_m" parent="Demo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ main(args: String[]): void" vertex="1">
+          <mxGeometry height="20" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvWriter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface»&lt;br&gt;CsvWriter" vertex="1">
+          <mxGeometry height="120" width="240" x="40" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvWriter_l" parent="CsvWriter" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="CsvWriter_m" parent="CsvWriter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ write(table: CsvTable, path: Path): void&lt;br&gt;+ write(table: CsvTable, writer: Writer): void&lt;br&gt;+ toCsv(table: CsvTable): String" vertex="1">
+          <mxGeometry height="60" width="240" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvWriter" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#495057;" value="DefaultCsvWriter" vertex="1">
+          <mxGeometry height="134" width="250" x="346" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvWriter_f" parent="DefaultCsvWriter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- delimiter: char&lt;br&gt;- lineSeparator: String" vertex="1">
+          <mxGeometry height="40" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvWriter_l" parent="DefaultCsvWriter" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="DefaultCsvWriter_m" parent="DefaultCsvWriter" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ write(table: CsvTable, path: Path): void&lt;br&gt;+ write(table: CsvTable, writer: Writer): void&lt;br&gt;+ toCsv(table: CsvTable): String" vertex="1">
+          <mxGeometry height="60" width="250" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fontSize=11;" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;Azul: contrato (csvlib.spi / csvlib.io)&lt;br&gt;Amarillo: código de terceros&lt;br&gt;(demo.extensions, fuera de csvlib)&lt;br&gt;Línea sólida: asociación / herencia&lt;br&gt;Línea discontinua: dependencia / implementación&lt;br&gt;Triángulo hueco: implementa / hereda&lt;br&gt;Flecha abierta: usa o depende&lt;br&gt;El registro real está en&lt;br&gt;META-INF/services/csvlib.spi.*" vertex="1">
+          <mxGeometry height="160" width="230" x="960" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="e_service_provider" edge="1" parent="1" source="ServiceLoaderExtensionProvider" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="ExtensionProvider" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_delimited_parser" edge="1" parent="1" source="DelimitedCsvParser" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="CsvParser" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_age_transformer" edge="1" parent="1" source="AgeCategoryTransformer" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="TableTransformer" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_aligned_formatter" edge="1" parent="1" source="AlignedTableFormatter" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="TableFormatter" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_default_reader" edge="1" parent="1" source="DefaultCsvReader" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="CsvReader" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_semicolon_extends" edge="1" parent="1" source="SemicolonCsvParser" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12" target="DelimitedCsvParser" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_box_formatter" edge="1" parent="1" source="BoxTableFormatter" style="html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.9;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="TableFormatter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="540" />
+              <mxPoint x="1170" y="190" />
+              <mxPoint x="1125" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_provider" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="ExtensionProvider" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="18" y="550" />
+              <mxPoint x="18" y="118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_parser" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="CsvParser" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="318" y="530" />
+              <mxPoint x="318" y="108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_transformer" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="TableTransformer" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="570" />
+              <mxPoint x="325" y="230" />
+              <mxPoint x="585" y="230" />
+              <mxPoint x="585" y="118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_formatter" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="TableFormatter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="620" />
+              <mxPoint x="880" y="108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_reader_factory" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="ReaderFactory" value="">
+          <mxGeometry relative="1" x="-0.0784" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="590" y="670" />
+              <mxPoint x="590" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_table" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=0.89;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.1;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="CsvTable" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="764" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_builder_lib" edge="1" parent="1" source="CsvLibBuilder" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="CsvLib" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reader_parser" edge="1" parent="1" source="DefaultCsvReader" style="html=1;rounded=0;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="CsvParser" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="305" />
+              <mxPoint x="1180" y="210" />
+              <mxPoint x="532" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reader_table" edge="1" parent="1" source="DefaultCsvReader" style="html=1;rounded=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="CsvTable" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1185" y="350" />
+              <mxPoint x="1185" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_demo_lib" edge="1" parent="1" source="Demo" style="html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="CsvLib" value="">
+          <mxGeometry relative="1" x="0.088" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="690" />
+              <mxPoint x="320" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lib_writer" edge="1" parent="1" source="CsvLib" style="html=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=none;endArrow=none;strokeWidth=1" target="CsvWriter" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="18" y="550" />
+              <mxPoint x="18" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_default_writer" edge="1" parent="1" source="DefaultCsvWriter" style="html=1;rounded=0;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12;dashed=1" target="CsvWriter" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_writer_table" edge="1" parent="1" source="DefaultCsvWriter" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1" target="CsvTable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_format_exception" edge="1" parent="1" source="CsvFormatException" style="html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;startArrow=none;endArrow=block;endFill=0;endSize=12" target="CsvException" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
