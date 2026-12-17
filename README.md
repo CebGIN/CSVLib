@@ -1,5 +1,7 @@
 # CSVLib
 
+**English summary:** CSVLib is a dependency-free Java 17 library for loading, editing, transforming and printing CSV tables. It uses `java.util.ServiceLoader` extension points so third parties can add parsers, table transformers and output formatters without modifying or recompiling the library. The repository includes a `CsvLib` facade, a `CsvTable` model, console/CSV writers, a demo, self-tests and build/run scripts for Linux/macOS and Windows.
+
 Librería Java 17 para cargar, editar, transformar e imprimir tablas CSV.
 Está diseñada para que terceros agreguen parsers, transformadores o
 formateadores **sin modificar ni recompilar el código de la librería**.
